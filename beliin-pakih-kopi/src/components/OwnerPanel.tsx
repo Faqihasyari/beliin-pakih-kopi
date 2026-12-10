@@ -113,23 +113,32 @@ export default function OwnerPanel() {
   return (
     <section
       aria-labelledby="owner-panel-heading"
-      className="rounded-2xl border-2 border-dashed border-amber-500 bg-amber-100/80 p-5 sm:p-6"
+      className="rounded-none border-[3px] border-black bg-[#B8FF9F] p-5 shadow-[8px_8px_0px_0px_#000000] sm:p-6"
     >
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
+        <span className="border-2 border-black bg-black px-2.5 py-0.5 font-mono text-xs font-bold uppercase tracking-wider text-[#B8FF9F]">
+          PANEL PEMILIK
+        </span>
+        <span className="font-mono text-xs font-bold uppercase text-black">
+          OWNER VERIFIED
+        </span>
+      </div>
+
       <h2
         id="owner-panel-heading"
-        className="text-xl font-bold text-amber-950"
+        className="text-xl font-bold uppercase tracking-tight text-black"
       >
         Panel Pemilik
       </h2>
-      <p className="mt-1 text-sm text-stone-700">
+      <p className="mt-1 text-sm font-semibold text-black">
         Total saldo di dalam contract:
       </p>
-      <p className="my-2 font-mono text-3xl font-bold tabular-nums text-amber-950">
+      <p className="my-3 inline-block border-2 border-black bg-white px-3.5 py-2 font-mono text-2xl font-bold tabular-nums text-black shadow-[4px_4px_0px_0px_#000000] sm:text-3xl">
         {formatEther(nilaiSaldo)} ETH
       </p>
 
       {nilaiSaldo === 0n && (
-        <p className="mb-3 text-sm font-medium text-stone-700">
+        <p className="mb-3 text-sm font-bold text-black">
           Belum ada saldo untuk ditarik.
         </p>
       )}
@@ -138,12 +147,12 @@ export default function OwnerPanel() {
         type="button"
         onClick={handleWithdraw}
         disabled={tombolNonaktif}
-        className="flex min-h-[48px] w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-amber-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-amber-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-900 focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:bg-stone-300 disabled:text-stone-700"
+        className="flex min-h-[52px] w-full cursor-pointer items-center justify-center gap-2 rounded-none border-2 border-black bg-[#FFDE00] px-4 py-3.5 text-sm font-bold uppercase tracking-wide text-black shadow-[4px_4px_0px_0px_#000000] transition hover:bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-700 disabled:hover:bg-neutral-200 disabled:active:translate-x-0 disabled:active:translate-y-0 disabled:active:shadow-[4px_4px_0px_0px_#000000]"
       >
         {isBusy && (
           <span
             aria-hidden="true"
-            className="h-4 w-4 animate-spin rounded-full border-2 border-white border-t-transparent"
+            className="h-4 w-4 animate-spin rounded-full border-2 border-black border-t-transparent"
           />
         )}
         {teksTombol()}
@@ -154,7 +163,7 @@ export default function OwnerPanel() {
           href={`https://sepolia.etherscan.io/tx/${hash}`}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-2 inline-flex min-h-[44px] w-full items-center justify-center text-sm font-medium text-amber-950 underline underline-offset-2"
+          className="mt-3 inline-flex min-h-[44px] w-full items-center justify-center border-2 border-black bg-white px-4 py-2 font-mono text-xs font-bold uppercase text-black shadow-[4px_4px_0px_0px_#000000] transition hover:bg-[#FFDE00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
         >
           Lihat transaksi di Sepolia Etherscan
         </a>

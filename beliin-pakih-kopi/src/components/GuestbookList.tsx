@@ -35,17 +35,17 @@ export default function GuestbookList() {
   return (
     <section
       aria-labelledby="guestbook-heading"
-      className="rounded-2xl border border-amber-200 bg-white p-5 shadow-sm sm:p-6"
+      className="rounded-none border-[3px] border-black bg-white p-5 shadow-[8px_8px_0px_0px_#000000] sm:p-6"
     >
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+      <div className="mb-5 flex flex-wrap items-center justify-between gap-2 border-b-2 border-black pb-3">
         <h2
           id="guestbook-heading"
-          className="text-xl font-bold text-amber-950"
+          className="text-xl font-bold uppercase tracking-tight text-black"
         >
           Buku Tamu
         </h2>
         {IS_CONTRACT_CONFIGURED && !isLoading && !isError && memos && (
-          <span className="font-mono text-xs font-medium tabular-nums text-stone-600">
+          <span className="border-2 border-black bg-[#7DD3FC] px-2.5 py-0.5 font-mono text-xs font-bold tabular-nums text-black">
             {memos.length} pesan on-chain
           </span>
         )}
@@ -54,14 +54,14 @@ export default function GuestbookList() {
       {!IS_CONTRACT_CONFIGURED && (
         <p
           role="alert"
-          className="rounded-xl border border-red-200 bg-red-50 p-3 text-sm font-medium text-red-800"
+          className="rounded-none border-2 border-black bg-[#FF5A5F] p-3.5 text-sm font-bold text-black shadow-[4px_4px_0px_0px_#000000]"
         >
           Alamat contract belum diatur. Periksa file .env.local.
         </p>
       )}
 
       {IS_CONTRACT_CONFIGURED && isLoading && (
-        <p className="animate-pulse text-sm text-stone-600">
+        <p className="animate-pulse border-2 border-black bg-[#FFDE00]/50 p-4 font-mono text-sm font-bold text-black">
           Memuat buku tamu...
         </p>
       )}
@@ -69,13 +69,13 @@ export default function GuestbookList() {
       {IS_CONTRACT_CONFIGURED && isError && (
         <div
           role="alert"
-          className="flex flex-col items-start gap-3 rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+          className="flex flex-col items-start gap-3 rounded-none border-2 border-black bg-[#FF5A5F] p-4 text-sm text-black shadow-[4px_4px_0px_0px_#000000]"
         >
-          <span className="font-medium">Gagal memuat buku tamu.</span>
+          <span className="font-bold">Gagal memuat buku tamu.</span>
           <button
             type="button"
             onClick={() => refetch()}
-            className="min-h-[44px] cursor-pointer rounded-lg bg-red-700 px-4 py-2 font-semibold text-white transition hover:bg-red-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-700 focus-visible:ring-offset-2"
+            className="min-h-[44px] cursor-pointer rounded-none border-2 border-black bg-white px-4 py-2 font-bold text-black shadow-[4px_4px_0px_0px_#000000] transition hover:bg-[#FFDE00] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-black focus-visible:ring-offset-2 active:translate-x-[4px] active:translate-y-[4px] active:shadow-none"
           >
             Coba Lagi
           </button>
@@ -86,35 +86,35 @@ export default function GuestbookList() {
         !isLoading &&
         !isError &&
         daftar.length === 0 && (
-          <p className="rounded-xl border border-dashed border-amber-200 bg-amber-50/50 p-5 text-center text-sm text-stone-700">
+          <p className="rounded-none border-2 border-dashed border-black bg-[#FFFDF5] p-5 text-center text-sm font-bold text-black">
             Belum ada pesan. Jadilah yang pertama traktir Pakih kopi! ☕
           </p>
         )}
 
       {daftar.length > 0 && (
-        <ul className="flex flex-col gap-3">
+        <ul className="flex flex-col gap-4">
           {daftar.map((memo) => (
             <li
               key={`${memo.from}-${memo.timestamp}-${memo.id}`}
-              className="rounded-xl border border-amber-200/80 bg-[#FAF7F2] p-4"
+              className="rounded-none border-2 border-black bg-[#FFFDF5] p-4 shadow-[5px_5px_0px_0px_#000000]"
             >
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <div className="flex flex-wrap items-baseline gap-1.5">
-                  <span className="font-semibold text-amber-950">
+                <div className="flex flex-wrap items-baseline gap-2">
+                  <span className="text-base font-bold text-black">
                     {memo.name}
                   </span>
-                  <span className="font-mono text-xs text-stone-600">
+                  <span className="font-mono text-xs font-bold text-neutral-700">
                     ({shortenAddress(memo.from)})
                   </span>
                 </div>
-                <span className="rounded-md bg-amber-200/80 px-2.5 py-1 font-mono text-xs font-semibold tabular-nums text-amber-950">
+                <span className="rounded-none border-2 border-black bg-[#FFDE00] px-2.5 py-1 font-mono text-xs font-bold tabular-nums text-black">
                   ☕ {formatEther(memo.amount)} ETH
                 </span>
               </div>
-              <p className="mt-2 whitespace-pre-wrap break-words text-sm leading-relaxed text-stone-800">
+              <p className="mt-3 whitespace-pre-wrap break-words text-sm font-medium leading-relaxed text-black">
                 {memo.message}
               </p>
-              <p className="mt-2.5 text-xs text-stone-600">
+              <p className="mt-3 border-t border-black/20 pt-2 font-mono text-xs font-semibold text-neutral-700">
                 {formatTimestamp(memo.timestamp)}
               </p>
             </li>

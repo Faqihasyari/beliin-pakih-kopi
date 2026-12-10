@@ -27,10 +27,10 @@ const config = getDefaultConfig({
   ssr: true,
 });
 
-const coffeeTheme = lightTheme({
-  accentColor: "#B45309",
-  accentColorForeground: "#FFFFFF",
-  borderRadius: "medium",
+const brutalTheme = lightTheme({
+  accentColor: "#FFDE00",
+  accentColorForeground: "#000000",
+  borderRadius: "none",
 });
 
 export default function Web3Providers({ children }: { children: ReactNode }) {
@@ -42,16 +42,31 @@ export default function Web3Providers({ children }: { children: ReactNode }) {
         <RainbowKitProvider
           locale="id-ID"
           initialChain={sepolia}
-          theme={coffeeTheme}
+          theme={brutalTheme}
         >
           {children}
           <Toaster
             position="top-center"
             toastOptions={{
               style: {
-                background: "#1F1612",
-                color: "#FAF7F2",
-                borderRadius: "10px",
+                background: "#FFDE00",
+                color: "#000000",
+                border: "2px solid #000000",
+                borderRadius: "0px",
+                boxShadow: "4px 4px 0px 0px #000000",
+                fontWeight: 700,
+              },
+              success: {
+                style: {
+                  background: "#B8FF9F",
+                  color: "#000000",
+                },
+              },
+              error: {
+                style: {
+                  background: "#FF5A5F",
+                  color: "#000000",
+                },
               },
             }}
           />
